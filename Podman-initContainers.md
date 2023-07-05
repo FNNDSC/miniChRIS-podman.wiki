@@ -23,12 +23,12 @@ The script `podman/minichris.sh` implements some workarounds and quality-of-life
 ### Sequential Pod Creation
 
 Podman creates pods in the order they are defined. Since the `initContainer` `migratedb` of `minichris-cube`
-depends on `minichris-swift` and `minichris-postgres`, `minichris-swift` and `minichris-postgres` must be
+depends on `minichris-postgres` and `minichris-postgres` must be
 created by Podman before `minichris-cube`.
 
 The file names in `podman/kube` are prefixed with digits, which orders the pod definitions.
 The file defining CUBE is named `99-cube.yml` to guarantee that `minichris-cube` is created last by Podman,
-after the creation of `minichris-swift` and `minichris-postgres`.
+after the creation of `minichris-postgres`.
 
 ### `initContainers` run during `podman kube play` which lacks progress reporting
 
